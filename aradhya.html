@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animated Love Letter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            background: linear-gradient(135deg, #e6e6fa 0%, #dda0dd 100%); /* Light purple to plum gradient */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: 'Dancing Script', cursive; /* Romantic cursive font */
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts for romantic vibes */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: float 6s infinite linear;
+            opacity: 0.7;
+        }
+
+        .heart:nth-child(1) { left: 10%; animation-delay: 0s; }
+        .heart:nth-child(2) { left: 20%; animation-delay: 1s; }
+        .heart:nth-child(3) { left: 30%; animation-delay: 2s; }
+        .heart:nth-child(4) { left: 40%; animation-delay: 3s; }
+        .heart:nth-child(5) { left: 50%; animation-delay: 4s; }
+        .heart:nth-child(6) { left: 60%; animation-delay: 5s; }
+        .heart:nth-child(7) { left: 70%; animation-delay: 0s; }
+        .heart:nth-child(8) { left: 80%; animation-delay: 1s; }
+        .heart:nth-child(9) { left: 90%; animation-delay: 2s; }
+        .heart:nth-child(10) { left: 15%; animation-delay: 3s; }
+
+        @keyframes float {
+            0% { transform: translateY(100vh) rotate(0deg); }
+            100% { transform: translateY(-100px) rotate(360deg); }
+        }
+
+        .container {
+            position: relative;
+            width: 400px;
+            height: 300px;
+            transition: all 0.3s ease;
+            z-index: 10; /* Above hearts */
+        }
+
+        .cover {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%); /* Pink to hot pink gradient */
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+            border: 2px solid #fff;
+            animation: glow 2s ease-in-out infinite alternate; /* Subtle glow for romance */
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3); }
+            to { box-shadow: 0 8px 16px rgba(255, 105, 180, 0.5); }
+        }
+
+        .flap {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 100%);
+            transform: rotateX(0deg);
+            transform-origin: bottom;
+            transition: transform 0.6s ease-in-out;
+            border-radius: 15px 15px 0 0;
+            z-index: 2;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .letter {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: calc(100% - 40px);
+            height: calc(100% - 40px);
+            background-color: #fff;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transform: translateX(0);
+            transition: transform 0.6s ease-in-out;
+            z-index: 1;
+            font-size: 18px;
+            line-height: 1.6;
+            color: #333;
+            text-align: center;
+            animation: fadeIn 1s ease-in-out; /* Fade in for romantic reveal */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .flap.open {
+            transform: rotateX(-90deg);
+        }
+
+        .letter.open {
+            transform: translateX(60%); /* Adjusted to slide out partially, keeping it readable */
+        }
+
+        .buttons {
+            position: absolute;
+            bottom: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 15px;
+        }
+
+        button {
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 16px;
+            font-family: 'Dancing Script', cursive;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        .close-btn {
+            background: linear-gradient(135deg, #f44336 0%, #da190b 100%);
+        }
+
+        .close-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Mobile responsiveness */
+        @media (max-width: 600px) {
+            .container {
+                width: 90vw;
+                height: 250px;
+            }
+
+            .letter {
+                font-size: 16px;
+                padding: 15px;
+            }
+
+            .letter.open {
+                transform: translateX(50%); /* Slightly less on mobile for better fit */
+            }
+
+            .buttons {
+                bottom: -70px;
+                gap: 10px;
+            }
+
+            button {
+                padding: 10px 20px;
+                font-size: 14px;
+            }
+
+            .heart {
+                font-size: 15px; /* Smaller hearts on mobile */
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating hearts for romantic atmosphere -->
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💘</div>
+    <div class="heart">💓</div>
+    <div class="heart">💗</div>
+    <div class="heart">💖</div>
+    <div class="heart">❤️</div>
+    <div class="heart">💕</div>
+    <div class="heart">💘</div>
+
+    <div class="container">
+        <div class="cover">
+            <div class="flap" id="flap"></div>
+            <div class="letter" id="letter">
+                <p>Dear Aaradhya,</p>
+                <p>You are so beautiful that whenever I see you, my world stops.</p>
+                <p>💖</p> <!-- Enhanced romantic message -->
+            </div>
+        </div>
+        <div class="buttons">
+            <button id="openBtn">Open</button>
+            <button id="closeBtn" class="close-btn">Close</button>
+        </div>
+    </div>
+
+    <script>
+        const flap = document.getElementById('flap');
+        const letter = document.getElementById('letter');
+        const openBtn = document.getElementById('openBtn');
+        const closeBtn = document.getElementById('closeBtn');
+
+        openBtn.addEventListener('click', () => {
+            flap.classList.add('open');
+            letter.classList.add('open');
+        });
+
+        closeBtn.addEventListener('click', () => {
+            flap.classList.remove('open');
+            letter.classList.remove('open');
+        });
+    </script>
+</body>
+</html>
